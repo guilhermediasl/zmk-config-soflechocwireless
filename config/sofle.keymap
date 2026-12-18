@@ -68,6 +68,22 @@
 
             bindings = <&kp LSHIFT>, <&caps_word>;
         };
+
+        // Monitor AOC (repo monitor-input-switch): a tecla sozinha troca o perfil BT;
+        // com Ctrl envia F13/F14 (sem o Ctrl), que o hotkeys.ahk no PC usa para trocar a entrada.
+        bt0_mon: bt0_or_monitor_pc {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 0>, <&kp F13>;  // F13 -> monitor na DP (PC)
+            mods = <(MOD_LCTL|MOD_RCTL)>;
+        };
+
+        bt1_mon: bt1_or_monitor_notebook {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 1>, <&kp F14>;  // F14 -> monitor no HDMI2 (notebook)
+            mods = <(MOD_LCTL|MOD_RCTL)>;
+        };
     };
 
     combos {
@@ -124,6 +140,7 @@
             // |       |MLEFT|MDOWN | MVUP |MRIGHT|LCLICK|________    _______| PGDN |  LEFT |  DOWN |RIGHT |       |       |
             // |       |  !  | PIPE |  ~   |  =   |  -   |ExtPower|  |       |  ^   |   &   |   *   |  (   |   \   |       |
             //               |BLT 0 |BLT 1 |      |      |        |  |       |      |       |       |      |
+            //               |^F13  |^F14  |  (Ctrl+BLT 0/1: troca so o monitor AOC para DP/HDMI2)
             // ------------------------------------------------------------------------------------------------------------
 
             bindings = <
@@ -131,7 +148,7 @@
 &trans     &kp EXCL        &kp AT          &kp HASH      &kp DLLR         &kp PRCNT                                         &kp CARET  &kp AMPS      &kp UP        &kp LPAR      &kp RPAR       &kp F12
 &trans     &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT  &mkp LCLK                                         &trans     &kp LEFT      &kp DOWN      &kp RIGHT     &trans         &trans
 &trans     &kp EXCL        &kp PIPE        &kp TILDE     &kp EQUAL        &kp MINUS  &ext_power EP_TOG    &ext_power EP_ON  &kp CARET  &kp AMPS      &kp STAR      &kp LPAR      &kp BACKSLASH  &kp BACKSLASH
-                           &bt BT_SEL 0    &bt BT_SEL 1  &mo 0            &kp RGUI   &mkp RCLK            &kp HOME          &kp END    &bt BT_SEL 2  &bt BT_SEL 3  &out OUT_TOG
+                           &bt0_mon        &bt1_mon      &mo 0           &kp RGUI   &mkp RCLK            &kp HOME          &kp END    &bt BT_SEL 2  &bt BT_SEL 3  &out OUT_TOG
             >;
 
             sensor-bindings =
